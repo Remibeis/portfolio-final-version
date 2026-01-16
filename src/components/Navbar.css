@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap');
+
+.cyber-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.cyber-navbar.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.1);
+}
+
+.nav-container {
+  max-width: 1400px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.nav-brand:hover {
+  transform: translateX(5px);
+}
+
+.brand-icon {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.bracket {
+  color: #0f0;
+  text-shadow: 0 0 10px #0f0;
+}
+
+.brand-letter {
+  color: #fff;
+  text-shadow: 0 0 10px #fff;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.brand-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.nav-link:hover {
+  background: rgba(0, 255, 0, 0.05);
+  border-color: rgba(0, 255, 0, 0.2);
+}
+
+.nav-link.active {
+  background: rgba(0, 255, 0, 0.1);
+  border-color: #0f0;
+}
+
+.link-icon {
+  font-size: 0.7rem;
+  color: #555;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover .link-icon,
+.nav-link.active .link-icon {
+  color: #0f0;
+}
+
+.link-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #888;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover .link-label {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.nav-link.active .link-label {
+  color: #0f0;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.link-underline {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: #0f0;
+  box-shadow: 0 0 10px #0f0;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover .link-underline,
+.nav-link.active .link-underline {
+  width: 60%;
+}
+
+/* Status */
+.nav-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 255, 0, 0.05);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+  border-radius: 4px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #0f0;
+  border-radius: 50%;
+  animation: pulse 2s ease infinite;
+  box-shadow: 0 0 10px #0f0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.status-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: #0f0;
+  letter-spacing: 2px;
+}
+
+/* Scan line effect */
+.nav-scanline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #0f0, transparent);
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 1rem;
+  }
+
+  .brand-text {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 0.6rem 1rem;
+  }
+
+  .link-icon {
+    display: none;
+  }
+
+  .link-label {
+    font-size: 0.75rem;
+  }
+
+  .nav-status {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .cyber-navbar {
+    height: 60px;
+  }
+
+  .brand-icon {
+    font-size: 1.2rem;
+  }
+
+  .nav-link {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .link-label {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+}
